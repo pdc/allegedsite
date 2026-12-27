@@ -1,9 +1,9 @@
-Title: Django sites on a shared server
+Title: How I deploy Django sites on my server (2025 edition)
 Date: 2025-08-23
 Topics: debian django deployment admin gunicorn nginx systemd
 
 When I am creating toy web sites I start with Django by default, so as to avoid
-wasting time and energy researching the minutae of the myriad alternatives
+wasting time and energy researching the minutiae of the myriad alternatives
 before deciding which one to use. As a result, my recreational server has a lot
 of tiny Django sites.
 Here is how I am setting them up on my new server.
@@ -16,8 +16,8 @@ the Ooble web site but I could not conveniently install old enough software on
 my new M4 MacBook Air to match what was on my server, which was stuck on
 a 32-bit Linux distro which is no longer maintained.
 
-By the time I have replaced my operating system with a 64-bite distro and reinstalled
-all the packages I use I might as well build a new server. So I am using
+By the time I have replaced my operating system with a 64-bit distro and reinstalled
+all the packages I use, I might as well build a new server. So I am using
 this as an opportunity to rethink how I deploy my recreational web sites.
 I have also switched from American-owned [Akami] (formerly [Linode]) to a German provider
 [Hetzner].
@@ -26,7 +26,7 @@ I have also switched from American-owned [Akami] (formerly [Linode]) to a German
 ## What we need
 
 For this example we use the tiniest [Django] site ever, [Morseless], a site I created
-as a side effect of reading the Homestuck comic a while back. It is a stateless
+as a side effect of reading the _Homestuck_ comic a while back. It is a stateless
 server, so I am not using any of Django’s database features.
 
 They have static resources, which following tradition are served from
@@ -45,10 +45,10 @@ containerizing my own Django sites.
 ## Changes from before:
 
 In [2010] I used Nginx talking to an implementation Flup of a
-prootocol named FastCGI. Also it seems I compiled Nginx from source.
+protocol named FastCGI. Also it seems I compiled Nginx from source.
 And had to install Pip with Easy_install. In the snow, uphill both ways, etc.
 
-In [November 2012] the WSGI protocol had become established so I switched
+In [November 2012] the WSGI protocol had become established, so I switched
 from FastCGI to a protocol called uwsgi, with its implementation [uWSGI]
 (two names differing only by capitalization, and neither of them capitalized properly).
 
@@ -56,7 +56,7 @@ In [2018] I was having issues with uWSGI and Python versions, so switched to
 what was then and is now the conventional route to deploying Django: [Gunicorn].
 Gunicorn does not define its own protocol, so now the HTTP front-end and the
 HTTP back-end communicate via HTTP. The Gunicorn process, same as uWSGI,
-was launched and monitored using [D. J. Bernstein]’s ruthlessly simple [Daemontools].
+was launched and monitored using [D. J. Bernstein]’s ruthlessly simple [Daemontools].
 
 On my new server, Nginx is a standard package, and like all modern Linux systems,
 it is launched and supervised by [Systemd]. Hence I might as well use that to
@@ -113,7 +113,8 @@ that once again the web service will be unable to edit its own files if hacked.
 
 ## Running management commands
 
-We need a way to pass in environment variables when running Gunicorn. Systemd
+We need a way to pass in environment variables when running Gunicorn.
+Systemd
 has a `EnvironmentFile` directive for that. It uses a file in the same format
 as the `.env` file. So let’s create the file.
 
@@ -128,7 +129,8 @@ as the `.env` file. So let’s create the file.
     STATIC_ROOT=/home/$SITE/static
     end
 
-These environment variables are used in [`settings.py`][settings.py].
+These environment variables are used in [`settings.py`][settings.py] so that
+configuration of the server is done entirely via the environment ([12-factor config]).
 
 Morseless is stateless so it has no need for database credentials, but in the
 general case we would have the database URL here too.
@@ -158,7 +160,7 @@ Systemd will need to read it):
 
 Debian GNU/Linux uses [Systemd] as its orchestrator of services and other parts of
 the system. So my plan is to make Systemd responsible for running the Gunicorn
-servers that Nginx will proxy to.
+servers that Nginx will proxy to by [creating custom unit files].
 
 Systemd services are defined by files called _units_. You can create _template units_
 with placeholders for the instance name. So I created templates for the Gunicorn
@@ -295,18 +297,16 @@ I have a script that generates these files, and I copy them in to `/etc/nginx/si
 using `scp`. Then on the server I symlink it in to `sites-enabled` and restart Nginx
 with `nginx -sreload`.
 
-
 ## Domain names & TLS
 
-Modern web sites use TLS by default, that is, the URL is <https://morseless.me.uk> not <http://morseless.me.uk>. ([Why all websites should use HTTPS])
+Modern web sites use TLS by default, that is, the URL is <https://morseless.me.uk>
+not <http://morseless.me.uk>. ([Why all websites should use HTTPS])
 
 The certificates required to make this work on my server come from [Let’s Encrypt], a
-nonprofit providing free TLS certificates to more than 700M websites. The installation
+nonprofit providing free TLS certificates to more than 700 million websites. The installation
 is handled by [Certbot], which uses a protocol called ACME to demonstrate ownership of
 the domain name and acquire the certificates. Certbot takes care of munging
 my Nginx configuration to reference the certificates and reruns periodically to keep them fresh.
-
-
 
 ## Future Changes
 
@@ -324,7 +324,7 @@ odds so it is not in any way an urgent bit of optimization.
 
 
 
-[12-Factor config]: https://www.12factor.net/config
+[12-factor config]: https://www.12factor.net/config
 [2010]: ../2010/04/11
 [2012]: ../2012/05/08
 [2018]: ../2018/06/17
@@ -335,13 +335,12 @@ odds so it is not in any way an urgent bit of optimization.
 [D. J. Bernstein]: https://cr.yp.to/djb.html
 [Daemontools]: https://cr.yp.to/daemontools.html
 [Deploying Gunicorn]: https://docs.gunicorn.org/en/stable/deploy.html
-[django-environ]: https://django-environ.readthedocs.io/en/latest/
+[Django-environ]: https://django-environ.readthedocs.io/en/latest/
 [Django]: https://www.djangoproject.com
 [Gunicorn]: https://docs.gunicorn.org/en/latest/deploy.html
 [Hetzner]: https://www.hetzner.com
 [Let’s Encrypt]: https://letsencrypt.org
 [Linode]: https://www.linode.com
-[Morseless]: ../2012/12/18
 [Morseless]: https://morseless.me.uk/
 [November 2012]: ../2012/11/03
 [Poetry]: https://python-poetry.org
