@@ -48,7 +48,7 @@ def thumbnail_pipeline(file_name, dimens, meet_or_slice):
 
 
 def thumbnail_file_name(file_name, dir_name, dimens, meet_or_slice):
-    (w, h) = dimens
+    w, h = dimens
     if meet_or_slice == "overlap":
         s = (
             "%dh" % h

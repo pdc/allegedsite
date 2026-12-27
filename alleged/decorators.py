@@ -1,8 +1,5 @@
-import json
-
-from django.http import HttpResponse
+from django.http import HttpResponse, JsonResponse
 from django.template.response import TemplateResponse
-from django.http import JsonResponse
 
 
 def render_with(default_template_name, mimetype="text/html"):

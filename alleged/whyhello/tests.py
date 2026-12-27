@@ -7,6 +7,7 @@ Replace this with more appropriate tests for your application.
 
 from datetime import datetime, timezone
 from unittest.mock import patch
+
 from django.test import TestCase
 from django.urls import reverse
 

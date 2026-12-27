@@ -61,8 +61,7 @@ class TestEntry(TestCase):
 
     def test_archaic(self):
         with open(os.path.join(self.tmp_dir, "19970611.e"), "wt") as output:
-            output.write(
-                """<!-- -*-HTML-*- -->
+            output.write("""<!-- -*-HTML-*- -->
               <entry date="19970611" icon="1997/19980529h-stamp.jpg">
                   <h1>CAPTION96 Photo album</h1>
                   <body>
@@ -81,8 +80,7 @@ class TestEntry(TestCase):
                       web site, this album has moved home and in the process has been
                       redesigned with a less archaic  look.
                   </body>
-              </entry>"""
-            )
+              </entry>""")
         entries = get_entries(self.tmp_dir, "/blog/", "/images/")
         self.assertEqual(1, len(entries))
         e = entries[0]
@@ -106,8 +104,7 @@ class TestEntry(TestCase):
 
     def test_dc_subject(self):
         with open(os.path.join(self.tmp_dir, "19980425.e"), "wt") as output:
-            output.write(
-                """<!-- -*-HTML-*- -->
+            output.write("""<!-- -*-HTML-*- -->
                 <entry date="19980425" icon="http://caption.org/img/caption94-64x64.gif">
                       <h1>CAPTION97 photo album</h1>
                       <body>
@@ -123,8 +120,7 @@ class TestEntry(TestCase):
                       </body>
                       <dc:subject>photos</dc:subject>
                       <dc:subject>caption</dc:subject>
-                </entry>"""
-            )
+                </entry>""")
         entries = get_entries(self.tmp_dir, "/blog/", "/images/")
         self.assertEqual(1, len(entries))
         e = entries[0]
@@ -146,8 +142,7 @@ class TestEntry(TestCase):
 
     def test_h_rather_than_h1(self):
         with open(os.path.join(self.tmp_dir, "2002/20021229.e"), "wt") as output:
-            output.write(
-                """<!-- -*-HTML-*- -->
+            output.write("""<!-- -*-HTML-*- -->
                 <entry date="20021229" icon="../tarot/x-wheel-100w.png">
                       <h>Alleged Tarot: a better dial-a-reading</h>
                       <body>
@@ -163,8 +158,7 @@ class TestEntry(TestCase):
                             </p>
                       </body>
                       <dc:subject>tarot</dc:subject>
-                </entry>"""
-            )
+                </entry>""")
         entries = get_entries(self.tmp_dir, "/blog/", "/images/")
         self.assertEqual(1, len(entries))
         e = entries[0]
@@ -183,8 +177,7 @@ class TestEntry(TestCase):
 
     def test_with_namespaces_supplied(self):
         with open(os.path.join(self.tmp_dir, "2003/20031228.e"), "wt") as output:
-            output.write(
-                """<!-- -*-HTML-*- -->
+            output.write("""<!-- -*-HTML-*- -->
                 <entry date="20031228" icon="picky-80x80.png"
                         xmlns="http://www.alleged.org.uk/2003/um" xmlns:dc="http://purl.org/dc/elements/1.1/">
                   <h>Dates Dates Dates</h>
@@ -199,8 +192,7 @@ class TestEntry(TestCase):
                   </body>
                   <dc:subject>picky</dc:subject>
                 </entry>
-                """
-            )
+                """)
         entries = get_entries(self.tmp_dir, "/blog/", "/images/")
         self.assertEqual(1, len(entries))
         e = entries[0]
@@ -277,8 +269,7 @@ class TestEntry(TestCase):
 
     def test_munging_xml(self):
         with open(os.path.join(self.tmp_dir, "2002/20021229.e"), "wt") as output:
-            output.write(
-                """<!-- -*-HTML-*- -->
+            output.write("""<!-- -*-HTML-*- -->
               <entry date="20021229" icon="../tarot/x-wheel-100w.png">
                 <h>Alleged Tarot: a better dial-a-reading</h>
                 <body>
@@ -294,8 +285,7 @@ class TestEntry(TestCase):
                   </p>
                 </body>
                 <dc:subject>tarot</dc:subject>
-              </entry>"""
-            )
+              </entry>""")
         e = self.get_entry()
 
         self.assertEqual("Alleged Tarot: a better dial-a-reading", e.title)
@@ -314,8 +304,7 @@ class TestEntry(TestCase):
 
     def test_um(self):
         with open(os.path.join(self.tmp_dir, "2003/20030703.e"), "wt") as out_stream:
-            out_stream.write(
-                """<!-- -*-HTML-*- -->
+            out_stream.write("""<!-- -*-HTML-*- -->
                 <entry date="20030703" icon="../../2005/percy/1/1a1.jpg"
                 xmlns="http://www.alleged.org.uk/2003/um"
                 xmlns:dc="http://purl.org/dc/elements/1.1" href="../../2005/percy/1/">
@@ -330,8 +319,7 @@ class TestEntry(TestCase):
                   <dc:subject>graphics</dc:subject>
                   <dc:subject>percy</dc:subject>
                 </entry>
-            """
-            )
+            """)
         e = self.get_entry()
 
         self.assertEqual("Percy Street, Page 1", e.title)
@@ -348,9 +336,7 @@ class TestEntry(TestCase):
         with open(
             os.path.join(self.tmp_dir, "2015/20150802-fictional.e"), "wt"
         ) as out_stream:
-            out_stream.write(
-                textwrap.dedent(
-                    """\
+            out_stream.write(textwrap.dedent("""\
                 Title: Title of entry
                 Topics: foo bar baz
                 Date: 2015-08-02
@@ -358,9 +344,7 @@ class TestEntry(TestCase):
                 First paragraph
 
                 Second paragraph
-                """
-                )
-            )
+                """))
         e = self.get_entry()
 
         self.assertEqual("Title of entry", e.title)
@@ -378,16 +362,12 @@ class TestEntry(TestCase):
         with open(
             os.path.join(self.tmp_dir, "2018/2018-09-01-something.e"), "wt"
         ) as output:
-            output.write(
-                textwrap.dedent(
-                    """\
+            output.write(textwrap.dedent("""\
                 Link: <https://example.com/1>; rel=foo
                 Link: <https://example.com/2>; rel=bar
 
                 Content
-                """
-                )
-            )
+                """))
         e = self.get_entry()
 
         self.assertEqual(e.links[0].url, "https://example.com/1")
@@ -399,9 +379,7 @@ class TestEntry(TestCase):
         with open(
             os.path.join(self.tmp_dir, "2015/20150802-fictional.e"), "wt"
         ) as out_stream:
-            out_stream.write(
-                textwrap.dedent(
-                    """\
+            out_stream.write(textwrap.dedent("""\
                 Title: Title of entry
                 Topics: foo bar baz
                 Date: 2015-08-02
@@ -413,9 +391,7 @@ class TestEntry(TestCase):
                 Second paragraph
 
                 ## Heading 2
-                    """
-                )
-            )
+                    """))
         e = self.get_entry()
 
         expected = """
@@ -434,9 +410,7 @@ class TestEntry(TestCase):
         with open(
             os.path.join(self.tmp_dir, "2015/20150802-fictional.e"), "wt"
         ) as out_stream:
-            out_stream.write(
-                textwrap.dedent(
-                    """\
+            out_stream.write(textwrap.dedent("""\
                 Title: Title of entry
 
                 First paragraph
@@ -446,9 +420,7 @@ class TestEntry(TestCase):
                 Second paragraph
 
                 ### Heading 2
-                """
-                )
-            )
+                """))
         e = self.get_entry()
 
         expected = """
@@ -727,8 +699,7 @@ class TestEntry(TestCase):
 
     def test_named_article_with_image(self):
         with open(os.path.join(self.tmp_dir, "1998/bike.html"), "wt") as stream:
-            stream.write(
-                """<html xmlns="http://www.w3.org/1999/xhtml">
+            stream.write("""<html xmlns="http://www.w3.org/1999/xhtml">
                 <head>
                 <title>Colour graphics the hard way - Alleged Literature</title>
                 <link href="../pdc.css" rel="alternate stylesheet" type="text/css" title="Spirals" />
@@ -744,8 +715,7 @@ class TestEntry(TestCase):
                   </p>
                 </div>
                 </body>
-                </html>"""
-            )
+                </html>""")
         article = get_named_article(self.tmp_dir, "/blog/", "/im/", 1998, "bike")
         expected = """<p class="initial">
             <a href="/im/1998/19980529g.jpg"><img src="/im/1998/19980529g-stamp.jpg"
