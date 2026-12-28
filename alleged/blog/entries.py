@@ -18,6 +18,7 @@ from urllib.parse import urlparse
 from xml.etree.ElementTree import fromstring, tostring
 
 from markdown import Extension, Markdown
+from markdown.extensions.fenced_code import FencedCodeExtension
 from markdown.extensions.toc import TocExtension, TocTreeprocessor
 from markdown.postprocessors import Postprocessor
 from markdown.treeprocessors import Treeprocessor
@@ -367,7 +368,12 @@ class Entry:
         )
         header_extension = RelativeTocExtension(baselevel=2)
         converter = Markdown(
-            extensions=["markdown.extensions.meta", href_extension, header_extension]
+            extensions=[
+                "markdown.extensions.meta",
+                href_extension,
+                header_extension,
+                FencedCodeExtension(),
+            ]
         )
         self._body = converter.convert(text.decode("UTF-8").replace("≈", "\u00a0"))
         self._title = ", ".join(converter.Meta.get("title", ["Untitled entry"]))
