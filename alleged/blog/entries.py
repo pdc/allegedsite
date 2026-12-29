@@ -19,6 +19,7 @@ from xml.etree.ElementTree import fromstring, tostring
 
 from markdown import Extension, Markdown
 from markdown.extensions.fenced_code import FencedCodeExtension
+from markdown.extensions.tables import TableExtension
 from markdown.extensions.toc import TocExtension, TocTreeprocessor
 from markdown.postprocessors import Postprocessor
 from markdown.treeprocessors import Treeprocessor
@@ -373,6 +374,7 @@ class Entry:
                 href_extension,
                 header_extension,
                 FencedCodeExtension(),
+                TableExtension(),
             ]
         )
         self._body = converter.convert(text.decode("UTF-8").replace("≈", "\u00a0"))
