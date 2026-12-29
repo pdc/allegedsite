@@ -1,9 +1,9 @@
-Title: About the Mismiy reposts
+Title: About the Mismiy & Linotak reposts
 Topics: mismiy meta
 
 This entry is a bit timey-wimey. Today (2026-12-28) I have started reposting
-my Mismiy build log to this blog, on the grounds that earlier side projects have
-been posted here so it might as well be. Part of the reason for this is to make
+my Mismiy and Linotak build logs to this blog, on the grounds that earlier side projects have
+been posted here so they might as well be. Part of the reason for this is to make
 my blog for 2025 and most of 2026 look a little less neglected. As a result,
 the Mismiy articles older than this one are actually all being added today.
 
@@ -39,13 +39,39 @@ as the extremely commonly used ` ``` ` … ` ``` ` notation for code blocks!
 
 ## What do
 
-The  `python-markdown` processor has a extension to add fenced code blocks,
-with a bunch of syntax options that includes the one I have used.  This means
+The  `python-markdown` processor has extensions to add fenced code blocks and tables,
+with a bunch of syntax options that include the one I have used.  This means
 replacing the processor entirely is not required and neither do I need to edit
 all the posts to use the older syntax.
 
 This means that it is fairly straightforward to create a [custom management command]
 to create a Mismiy `Source` object, iterate over its pages, and write blog entry files.
+It has the following optional options:
+
+Option | Argument | Effect
+--- | --- | ---
+`--title-template`, `-t` | str | Rewrite the titles of posts. I use this to add the project name to the start.
+`--colophon-template`, `-c` | str | Add a paragraph to the end of the post. I use this to point to the proginal blog, if any.
+`--extra-tags`, `-e` | str | Comma-separated list of tags to add to each post.
+
+
+The two required positional arguments are
+
+1.  Source directory; usually a `posts` directory in a Mismiy project.
+2. Target directory; usually a subset of the `content` directory.
+
+The templates mentioned above are just Python format strings with `{…}` placeholders.
+For example, a title template can add a prefix and an ordinal number to the title:
+
+```
+"Mismiy {ordinal}: {title}"
+```
+
+The colophon is a Markdown fragment to append to the post. As an example,
+
+```
+<small>Originally posted to [mismiy.dev](https://mismiy.dev/{name}).</small>
+```
 
 ## Future changes
 
